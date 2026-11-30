@@ -1,0 +1,14 @@
+pull_request_rules:
+  - name: automerge-gate
+    conditions:
+      - base = main
+      - check-success = @github-actions/gate
+    actions:
+      merge:
+        method: merge
+merge_protections:
+  - name: protect-gate
+    if:
+      - base = main
+    success_conditions:
+      - check-success = @github-actions/gate
